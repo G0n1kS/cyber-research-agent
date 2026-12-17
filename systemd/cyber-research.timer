@@ -1,0 +1,11 @@
+[Unit]
+Description=Research Digest: at boot and every 30 minutes
+
+[Timer]
+OnStartupSec=45s
+OnCalendar=*-*-* *:00,30:00
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

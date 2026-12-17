@@ -1,0 +1,40 @@
+# Местное время берётся из настроек Arch Linux.
+model = "opencode-go/deepseek-v4.1-flash"
+batch_size = 12
+batches_per_run = 3
+model_timeout = 210
+urgent_score = 9
+daily_score = 7
+daily_limit = 5
+first_hours = 72
+catchup_days = 14
+camoucat = true
+
+telegram = ["llm_under_hood", "ai_newz", "seeallochnaya", "ai_machinelearning_big_data",
+            "positive_technologies", "avleonovcom"]
+releases = [
+  "anomalyco/opencode", "ggml-org/llama.cpp", "ollama/ollama", "vllm-project/vllm",
+  "modelcontextprotocol/python-sdk", "langchain-ai/langgraph", "openai/openai-agents-python",
+  "NationalSecurityAgency/ghidra", "run-llama/llama_index"
+]
+# Запрос используется только при наличии X_BEARER_TOKEN в .env.
+x_query = "(from:deepseek_ai OR from:ollama OR from:huggingface OR from:vllm_project OR from:OpenAI OR from:AnthropicAI OR from:trailofbits OR from:opencode) -is:retweet"
+
+[feeds]
+"OpenCode" = "https://opencode.ai/changelog.xml"
+"Hugging Face" = "https://huggingface.co/blog/feed.xml"
+"MCP" = "https://blog.modelcontextprotocol.io/index.xml"
+"Ollama" = "https://ollama.com/blog/rss.xml"
+"vLLM" = "https://vllm.ai/blog/rss.xml"
+"LangChain" = "https://www.langchain.com/blog/rss.xml"
+"Simon Willison" = "https://simonwillison.net/atom/everything/"
+"Latent Space" = "https://www.latent.space/feed"
+"Interconnects" = "https://www.interconnects.ai/feed"
+"OpenAI" = "https://openai.com/news/rss.xml"
+"Trail of Bits" = "https://blog.trailofbits.com/feed/"
+"Hex-Rays" = "https://hex-rays.com/blog/rss.xml"
+"Binary Ninja" = "https://binary.ninja/feed.xml"
+"Google Project Zero" = "https://googleprojectzero.blogspot.com/feeds/posts/default"
+"Cloudflare" = "https://blog.cloudflare.com/rss/"
+"BleepingComputer" = "https://www.bleepingcomputer.com/feed/"
+"arXiv cs.CR" = "https://rss.arxiv.org/rss/cs.CR"

@@ -1,0 +1,5 @@
+beautifulsoup4==4.15.0
+camoucat==0.5.12
+feedparser==6.0.14
+python-dotenv==1.2.4
+requests==2.34.2

@@ -1,0 +1,16 @@
+[Unit]
+Description=Research Digest: Telegram commands, approvals and delivery retries
+
+[Service]
+Type=simple
+WorkingDirectory=%h/cyber-research-agent
+ExecStart=%h/cyber-research-agent/.venv/bin/python -u subscriptions.py
+Environment=LANG=C.UTF-8
+UnsetEnvironment=TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID X_BEARER_TOKEN OPENCODE_SESSION_ID
+UMask=0077
+NoNewPrivileges=yes
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=default.target

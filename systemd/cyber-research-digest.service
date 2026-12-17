@@ -1,0 +1,16 @@
+[Unit]
+Description=Research Digest: send the morning digest
+StartLimitIntervalSec=15min
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/cyber-research-agent
+ExecStart=%h/cyber-research-agent/.venv/bin/python -u bot.py send
+Environment=LANG=C.UTF-8
+UnsetEnvironment=TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID X_BEARER_TOKEN
+UMask=0077
+NoNewPrivileges=yes
+TimeoutStartSec=90s
+Restart=on-failure
+RestartSec=2min
